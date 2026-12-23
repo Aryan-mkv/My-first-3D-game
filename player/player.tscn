@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://5skwuuih03k5"]
+
+[ext_resource type="PackedScene" uid="uid://w8k4c030r6hf" path="res://player/simple_gun/gun_model.glb" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://bjuhv4u0pe18c" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://d0kkurxpfttqo" path="res://player/reticle.png" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://86cuwgh0t216" path="res://player/gun_shoot.wav" id="4_yw30f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xqo31"]
+radius = 0.5048828
+height = 2.024292
+
+[node name="Player" type="CharacterBody3D" unique_id=340784430]
+collision_mask = 3
+script = ExtResource("1_rkbax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=738136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_xqo31")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=773507208]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66849244, 0)
+
+[node name="gun_model" parent="Camera3D" unique_id=898826472 instance=ExtResource("1_oul6g")]
+transform = Transform3D(-0.21950538, 0, 0.014744008, 0.0012975333, 0.21914639, 0.019317381, -0.0146868015, 0.019360902, -0.21865374, 0.33136335, -0.13990164, -0.3744605)
+
+[node name="Marker3D" type="Marker3D" parent="Camera3D/gun_model" unique_id=445515265]
+unique_name_in_owner = true
+transform = Transform3D(-4.5352354, 0.026808541, -0.30344635, -2.7332678e-09, 4.5278196, 0.40001887, 0.30462825, 0.39911938, -4.517639, 0.0021742582, 0.022708654, 0.44132066)
+
+[node name="Reticle" type="TextureRect" parent="." unique_id=1855217163]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_g1dw6")
+expand_mode = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=358641673]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1719362516]
+unique_name_in_owner = true
+stream = ExtResource("4_yw30f")

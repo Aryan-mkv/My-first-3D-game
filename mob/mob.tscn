@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://7atm360ddy56"]
+
+[ext_resource type="Script" uid="uid://daxbacs13il0e" path="res://mob/mob.gd" id="1_6jlfs"]
+[ext_resource type="PackedScene" uid="uid://q8vqyq0me1f" path="res://mob/bat/bat_model.tscn" id="2_pirjb"]
+[ext_resource type="AudioStream" uid="uid://c0hlbkxa1mrqj" path="res://mob/mob_take_damage.wav" id="3_mixeo"]
+[ext_resource type="AudioStream" uid="uid://dksd22fupeyhj" path="res://mob/mob_ko.wav" id="4_jkfaf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jp4pn"]
+radius = 0.34694862
+
+[node name="Mob" type="RigidBody3D" unique_id=444889574]
+collision_layer = 2
+script = ExtResource("1_6jlfs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1912261800]
+shape = SubResource("SphereShape3D_jp4pn")
+
+[node name="bat_model" parent="." unique_id=1545680463 instance=ExtResource("2_pirjb")]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1529254392]
+unique_name_in_owner = true
+wait_time = 3.0
+one_shot = true
+
+[node name="hurt_sound" type="AudioStreamPlayer3D" parent="." unique_id=719377251]
+stream = ExtResource("3_mixeo")
+
+[node name="died_sound" type="AudioStreamPlayer3D" parent="." unique_id=1984851566]
+stream = ExtResource("4_jkfaf")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
